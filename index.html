@@ -1035,7 +1035,7 @@ var INVITADOS=["Arely", "Ximi", "Edgar", "Uriel", "Adan", "Marla", "Amairany", "
    se enciende una velita en su asiento y queda una estrellita brillando. Aquí se cambian los textos. */
 var HOMENAJE = {
   nombre: 'Adan',
-  dia: 20,                                   // día de diciembre en que baja su estrella (la velita está desde el inicio)
+  dia: 20,                                   // día en que baja su estrella y enciende la velita (antes está apagada)
   placa: 'siempre con nosotros',             // segunda línea de su placa dorada
   marquesina: 'EN MEMORIA DE ADAN',        // se alterna con POSADA NAVIDEÑA
   aviso: '⭐ Hoy nos acompaña <b>Adan</b>',
@@ -1274,33 +1274,34 @@ function personaSVG(nombre) { return FIGURAS[nombre] || FIGURAS['Edgar']; }
 
   // ---- estrella fugaz que baja del telón a su butaca ----
   function fugaz() {
-    var b = asiento(); if (!b) { crearEstPlaca(true); return; }
-    crearEstPlaca(false);
+    var b = asiento(); if (!b) { crearVela(false); return; }
+    crearVela(true);
     var st = document.createElement('div'); st.id = 'fugazAdan'; st.innerHTML = ESTRELLA; teatro.appendChild(st);
     var W = teatro.clientWidth, x0 = W * 0.5, y0 = teatro.clientHeight * 0.06, t0 = performance.now(), dur = 3200, ult = 0;
     chime();
     (function paso(now) {
       b = asiento() || b;
       var u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 2.2);
-      var pe = puntoEstrella() || { x: b.cx, y: b.top }, x1 = pe.x, y1 = pe.y;
+      var hV = b.bw * 1.7, x1 = b.cx, y1 = b.top - hV * 0.66 + hV * 0.47, pe = { s: b.bw * 0.4 };   // llega a la mecha
       var x = x0 + (x1 - x0) * e + Math.sin(u * Math.PI) * W * 0.18, y = y0 + (y1 - y0) * e;
       var sc = 1.4 - (1.4 - (pe.s || 30) / 46) * u;
       st.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ') rotate(' + (u * 540) + 'deg)';
       if (now - ult > 28) { ult = now; var c = document.createElement('i'); c.className = 'estela'; c.style.left = x + 'px'; c.style.top = y + 'px'; teatro.appendChild(c); setTimeout(function () { c.remove(); }, 1000); }
       if (u < 1) requestAnimationFrame(paso);
-      else { st.style.transition = 'opacity .9s'; st.style.opacity = '0'; setTimeout(function () { st.remove(); }, 900); estPlaca.style.opacity = '1'; chime(); }
+      else { st.style.transition = 'opacity .5s, transform .5s'; st.style.opacity = '0'; st.style.transform += ' scale(.2)'; setTimeout(function () { st.remove(); }, 900); vela.classList.remove('apagada'); chime(); }
     })(t0);
   }
 
   // ---- velita según el día ----
-  crearVela(false);                       // la velita está encendida desde el inicio
-  if (hoy > H.dia) crearEstPlaca(true);
-  else if (hoy === H.dia) {
+  // la velita está apagada hasta que llega su estrella; después se queda encendida
+  if (hoy > H.dia) crearVela(false);
+  else if (hoy < H.dia) crearVela(true);
+  else {
     if (!(LLEGADAS[hoy] || []).length) {   // si ese día no llega nadie más, avisa aquí
       var av = document.createElement('div'); av.className = 'llegan-aviso'; av.innerHTML = H.aviso; teatro.appendChild(av);
       setTimeout(function () { av.style.opacity = '0'; setTimeout(function () { av.remove(); }, 700); }, 9000);
     }
-    setTimeout(fugaz, 1200);
+    crearVela(true); setTimeout(fugaz, 1200);
   }
 
   // ---- marquesina: se alterna con la dedicatoria ----
