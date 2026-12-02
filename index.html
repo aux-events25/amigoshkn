@@ -1030,7 +1030,7 @@ document.addEventListener('visibilitychange',function(){
 var ultimoPaso=0, tAnt=0;
 
 // ---------- Butacas del público (vistas desde atrás) ----------
-var INVITADOS=["Arely", "Ximi", "Edgar", "Uriel", "Adan", "Marla", "Amairany", "Alex", "Pato", "Chivis", "Ramon", "Marce", "Poncho", "Iram", "Pelon"];
+var INVITADOS=["Arely", "Ximi", "Edgar", "Uriel", "Poncho", "Marla", "Amairany", "Alex", "Pato", "Chivis", "Ramon", "Marce", "Adan", "Iram", "Pelon"];
 /* ⭐ HOMENAJE A ADAN: su butaca lleva placa especial; el día que le toca llegar baja una estrella fugaz,
    se enciende una velita en su asiento y queda una estrellita brillando. Aquí se cambian los textos. */
 var HOMENAJE = {
@@ -1074,7 +1074,7 @@ function dibujarButacas(){
 // placa dorada con borde de estrellas para la butaca de honor
 function placaHonor(x,y,bw,nm){
   // placa dorada brillosa (mismo tamaño que las demás); abajo de la placa va su estrella cuando llega
-  var pw=bw*0.86, ph=bw*0.24, px=x+(bw-pw)/2, py=y+bw*0.14, r=bw*0.05;
+  var pw=bw*0.86, ph=bw*0.22, px=x+(bw-pw)/2, py=y+bw*0.08, r=bw*0.05;
   var f1=Math.min(ph*0.62, pw*0.82/(nm.length*0.62));
   var o='<defs><linearGradient id="phOro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".35" stop-color="#f7d36a"/><stop offset=".6" stop-color="#d9a43a"/><stop offset="1" stop-color="#a8761f"/></linearGradient>'+
     '<linearGradient id="phBrillo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
@@ -1248,12 +1248,18 @@ function personaSVG(nombre) { return FIGURAS[nombre] || FIGURAS['Edgar']; }
       '<rect x="15" y="106" width="30" height="8" rx="3" fill="#c9952e" stroke="#9c7420" stroke-width="1.2"/></svg>';
     teatro.appendChild(vela); colocarVela(); return vela;
   }
+  // la velita va DENTRO de su butaca, debajo de la placa (no tapa a nadie)
+  function geoVela(b) {
+    var arriba = b.top + b.bw * 0.33, abajo = Math.min(b.top + b.bw * 1.12, teatro.clientHeight - 3);
+    var h = Math.max(24, (abajo - arriba)) * 120 / 77, yTop = arriba - h * 37 / 120;
+    return { h: h, w: h / 2, yTop: yTop, mecha: yTop + h * 0.47 };
+  }
   function colocarVela() {
     if (!vela) return; var b = asiento(); if (!b) return;
-    var h = b.bw * 1.7, w = h * 60 / 120, yTop = b.top - h * 0.66;
-    vela.style.width = w + 'px'; vela.style.height = h + 'px';
-    vela.style.transform = 'translate(' + (b.cx - w / 2) + 'px,' + yTop + 'px)';
-    vela.style.clipPath = 'inset(-60px -40px ' + Math.max(0, h - (b.top - yTop) - 2) + 'px -40px)';
+    var g = geoVela(b);
+    vela.style.width = g.w + 'px'; vela.style.height = g.h + 'px';
+    vela.style.transform = 'translate(' + (b.cx - g.w / 2) + 'px,' + g.yTop + 'px)';
+    vela.style.clipPath = 'none';
   }
   var estPlaca = null;
   function crearEstPlaca(visible) {
@@ -1282,7 +1288,7 @@ function personaSVG(nombre) { return FIGURAS[nombre] || FIGURAS['Edgar']; }
     (function paso(now) {
       b = asiento() || b;
       var u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 2.2);
-      var hV = b.bw * 1.7, x1 = b.cx, y1 = b.top - hV * 0.66 + hV * 0.47, pe = { s: b.bw * 0.4 };   // llega a la mecha
+      var gv = geoVela(b), x1 = b.cx, y1 = gv.mecha, pe = { s: b.bw * 0.3 };   // llega a la mecha
       var x = x0 + (x1 - x0) * e + Math.sin(u * Math.PI) * W * 0.18, y = y0 + (y1 - y0) * e;
       var sc = 1.4 - (1.4 - (pe.s || 30) / 46) * u;
       st.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ') rotate(' + (u * 540) + 'deg)';
