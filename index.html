@@ -1030,7 +1030,7 @@ document.addEventListener('visibilitychange',function(){
 var ultimoPaso=0, tAnt=0;
 
 // ---------- Butacas del público (vistas desde atrás) ----------
-var INVITADOS=["Arely", "Ximi", "Edgar", "Uriel", "Poncho", "Marla", "Amairany", "Alex", "Pato", "Chivis", "Ramon", "Marce", "Adan", "Iram", "Pelon"];
+var INVITADOS=["Arely", "Ximi", "Edgar", "Uriel", "Adan", "Marla", "Amairany", "Alex", "Pato", "Chivis", "Ramon", "Marce", "Poncho", "Iram", "Pelon"];
 /* ⭐ HOMENAJE A ADAN: su butaca lleva placa especial; el día que le toca llegar baja una estrella fugaz,
    se enciende una velita en su asiento y queda una estrellita brillando. Aquí se cambian los textos. */
 var HOMENAJE = {
@@ -1040,10 +1040,12 @@ var HOMENAJE = {
   marquesina: 'EN MEMORIA DE ADAN',        // se alterna con POSADA NAVIDEÑA
   aviso: '⭐ Hoy nos acompaña <b>Adan</b>',
   titulo: 'Por Adan',                       // al tocar la estrella grande del escenario
+  foto: 'adan.jpg',                          // foto en el repositorio amigoshkn (si no está, sale la estrella)
   mensaje: 'Esta posada también es tuya. Gracias por cada risa, cada abrazo y cada momento que compartimos. Te extrañamos y te llevamos con nosotros, hoy y siempre.'
 };
 function dibujarButacas(){
   var W=innerWidth,H=innerHeight,viejo=document.getElementById('butacas'); if(viejo) viejo.remove();
+  var viejoH=document.getElementById('butacasHonor'); if(viejoH) viejoH.remove(); var honor='';
   var N=INVITADOS.length, f1=Math.ceil(N/3), f2=Math.ceil((N-f1)/2), f3=N-f1-f2;
   var filas=[{n:f1,y:0.852,esc:0.80},{n:f2,y:0.892,esc:0.86},{n:f3,y:0.932,esc:1.0}].filter(function(f){return f.n>0;});
   var s='<svg id="butacas" aria-hidden="true" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+
@@ -1059,13 +1061,15 @@ function dibujarButacas(){
       s+='<path d="M'+x+' '+(y+bh)+' V'+(y+r)+' Q'+x+' '+y+' '+(x+r)+' '+y+' H'+(x+bw-r)+' Q'+(x+bw)+' '+y+' '+(x+bw)+' '+(y+r)+' V'+(y+bh)+' Z" fill="url(#bu)" stroke="#000" stroke-width="1.5"/>'+
         '<path d="M'+(x+bw*0.08)+' '+(y+r*0.7)+' Q'+(x+bw/2)+' '+(y-bw*0.02)+' '+(x+bw*0.92)+' '+(y+r*0.7)+'" stroke="url(#bl)" stroke-width="'+(bw*0.06)+'" fill="none"/>'+
         '<path d="M'+(x+bw*0.33)+' '+(y+bw*0.42)+' V'+(y+bh)+' M'+(x+bw*0.67)+' '+(y+bw*0.42)+' V'+(y+bh)+'" stroke="#000" stroke-width="1" opacity=".6"/>'+
-        (nm===HOMENAJE.nombre ? placaHonor(x,y,bw,nm) :
+        (nm===HOMENAJE.nombre ? (honor=placaHonor(x,y,bw,nm)) :
         '<rect x="'+(x+bw*0.1)+'" y="'+(y+bw*0.16)+'" width="'+(bw*0.8)+'" height="'+(bw*0.2)+'" rx="'+(bw*0.04)+'" fill="#c9952e" stroke="#7a5a12" stroke-width="1"/>'+
         '<text x="'+(x+bw/2)+'" y="'+(y+bw*0.26+fs*0.35)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="'+fs.toFixed(1)+'" fill="#2a1d1f">'+nm+'</text>');
       if(i<f.n-1) s+='<rect x="'+(x+bw-1)+'" y="'+(y+bh*0.55)+'" width="'+(sw-bw+2)+'" height="'+(bh*0.6)+'" rx="3" fill="#0b0b0c"/>';
     }
   });
   document.getElementById('teatro').insertAdjacentHTML('beforeend',s+'</svg>');
+  // la placa de honor también va encima de los invitados, para que nadie la tape
+  if(honor) document.getElementById('teatro').insertAdjacentHTML('beforeend','<svg id="butacasHonor" aria-hidden="true" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="position:absolute;left:0;top:0;z-index:14;pointer-events:none">'+honor.replace('id="placaHonor"','id="placaHonor2"')+'</svg>');
 }
 // placa dorada con borde de estrellas para la butaca de honor
 function placaHonor(x,y,bw,nm){
@@ -1165,7 +1169,7 @@ function personaSVG(nombre) { return FIGURAS[nombre] || FIGURAS['Edgar']; }
     '@keyframes vaEstela{to{opacity:0;transform:scale(.2)}}' +
     '#estrellaAdan{position:absolute;z-index:29;left:66%;top:36%;width:clamp(110px,17vmin,170px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '#estrellaAdan svg{width:100%;height:100%;overflow:visible}' +
-    '#estrellaAdan .ea-toca{position:absolute;left:50%;top:84%;transform:translateX(-50%);white-space:nowrap;font:900 clamp(9px,1.5vmin,13px) Nunito,sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 0 6px rgba(255,214,120,.9),0 1px 2px rgba(0,0,0,.6);animation:eaToca 2.4s ease-in-out infinite}' +
+    '#estrellaAdan .ea-toca{position:absolute;left:50%;top:84%;transform:translateX(-50%);white-space:nowrap;font:700 clamp(8px,1.2vmin,11px) Nunito,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 0 6px rgba(255,214,120,.9),0 1px 2px rgba(0,0,0,.6);animation:eaToca 2.4s ease-in-out infinite}' +
     '@keyframes eaToca{0%,100%{opacity:.6}50%{opacity:1}}' +
     '#estrellaAdan .ea-cuerpo{transform-origin:50px 52px;animation:eaFlota 4s ease-in-out infinite;filter:drop-shadow(0 0 4px #ffe9a6) drop-shadow(0 0 10px rgba(242,193,78,.8))}' +
     '#estrellaAdan .ea-rayos{transform-origin:50px 50px;animation:eaGira 24s linear infinite;opacity:.85}' +
@@ -1182,6 +1186,11 @@ function personaSVG(nombre) { return FIGURAS[nombre] || FIGURAS['Edgar']; }
     '#msgAdan .carta{position:relative;max-width:420px;width:100%;text-align:center;color:#fff8e6;padding:34px 26px 24px;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#3a1a10,#140808 75%);border:2px solid #f2c14e;box-shadow:0 0 0 6px rgba(242,193,78,.15),0 24px 60px rgba(0,0,0,.6);animation:maCarta .8s cubic-bezier(.2,1.2,.4,1) both}' +
     '@keyframes maCarta{from{transform:translateY(24px) scale(.94);opacity:0}to{transform:none;opacity:1}}' +
     '#msgAdan .carta svg{width:64px;height:64px;margin:-6px auto 6px;display:block;filter:drop-shadow(0 0 12px #f2c14e)}' +
+    '#msgAdan .ma-foto{position:relative;width:min(46vw,190px);aspect-ratio:1;margin:-4px auto 14px;display:none}' +
+    '#msgAdan .ma-foto.ok{display:block}' +
+    '#msgAdan .ma-foto img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid #f2c14e;box-shadow:0 0 0 6px rgba(242,193,78,.18),0 0 34px rgba(255,214,120,.55)}' +
+    '#msgAdan .ma-foto svg{position:absolute;right:-4px;bottom:-2px;width:30%;height:30%;margin:0}' +
+    '#msgAdan .carta.confoto > svg{display:none}' +
     '#msgAdan h2{margin:0 0 12px;font:700 clamp(30px,8vw,40px)/1.05 "Mountains of Christmas",serif;color:#f2c14e}' +
     '#msgAdan p{margin:0;font:600 17px/1.6 Nunito,sans-serif;color:#fbeed6;white-space:pre-wrap}' +
     '#msgAdan .firma{margin-top:14px;font:800 14px Nunito,sans-serif;color:#d9b98a;letter-spacing:.04em}' +
@@ -1311,14 +1320,21 @@ function personaSVG(nombre) { return FIGURAS[nombre] || FIGURAS['Edgar']; }
   }
 
   // ---- estrella grande del escenario con mensaje ----
-  var bt = document.createElement('button'); bt.id = 'estrellaAdan'; bt.type = 'button'; bt.setAttribute('aria-label', 'Estrella de ' + H.nombre + ': toca para leer el mensaje'); bt.innerHTML = ESTRELLA_ESCENARIO + '<span class="ea-toca">TOCA ESTRELLA</span>';
+  var bt = document.createElement('button'); bt.id = 'estrellaAdan'; bt.type = 'button'; bt.setAttribute('aria-label', 'Estrella de ' + H.nombre + ': toca para leer el mensaje'); bt.innerHTML = ESTRELLA_ESCENARIO + '<span class="ea-toca">Toca aquí</span>';
   teatro.appendChild(bt);
   var md = document.createElement('div'); md.id = 'msgAdan'; md.setAttribute('role', 'dialog'); md.setAttribute('aria-modal', 'true'); md.setAttribute('aria-label', H.titulo);
-  md.innerHTML = '<div class="carta">' + ESTRELLA + '<h2></h2><p></p><button type="button">Cerrar</button></div>';
+  md.innerHTML = '<div class="carta">' + ESTRELLA + '<div class="ma-foto"><img alt="Foto de ' + H.nombre + '">' + ESTRELLA + '</div><h2></h2><p></p><button type="button">Cerrar</button></div>';
+  // foto: se pide cada vez que se abre, así si cambias adan.jpg en GitHub se ve la nueva en todos los celulares
+  function cargarFoto() {
+    if (!H.foto) return; var img = md.querySelector('.ma-foto img'), caja = md.querySelector('.ma-foto'), carta = md.querySelector('.carta');
+    img.onload = function () { caja.classList.add('ok'); carta.classList.add('confoto'); };
+    img.onerror = function () { caja.classList.remove('ok'); carta.classList.remove('confoto'); };
+    img.src = H.foto + '?v=' + Date.now();
+  }
   md.querySelector('h2').textContent = H.titulo; md.querySelector('p').textContent = H.mensaje;
   document.body.appendChild(md);
   function cerrar() { md.classList.remove('on'); bt.focus(); }
-  bt.addEventListener('click', function (ev) { ev.stopPropagation(); md.classList.add('on'); chime(); md.querySelector('button').focus(); });
+  bt.addEventListener('click', function (ev) { ev.stopPropagation(); cargarFoto(); md.classList.add('on'); chime(); md.querySelector('button').focus(); });
   md.addEventListener('click', function (ev) { ev.stopPropagation(); if (ev.target === md) cerrar(); });
   md.querySelector('button').addEventListener('click', cerrar);
   addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && md.classList.contains('on')) cerrar(); });
