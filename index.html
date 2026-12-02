@@ -1030,14 +1030,14 @@ document.addEventListener('visibilitychange',function(){
 var ultimoPaso=0, tAnt=0;
 
 // ---------- Butacas del público (vistas desde atrás) ----------
-var INVITADOS=["Arely", "Ximi", "Edgar", "Uriel", "Adan", "Marla", "Amairany", "Alex", "Pato", "Chivis", "Ramon", "Marce", "Poncho", "Iram", "Pelon"];
+var INVITADOS=["Arely", "Ximi", "Edgar", "Uriel", "Poncho", "Marla", "Amairany", "Alex", "Pato", "Chivis", "Ramon", "Marce", "Adan", "Iram", "Pelon"];
 /* ⭐ HOMENAJE A ADAN: su butaca lleva placa especial; el día que le toca llegar baja una estrella fugaz,
    se enciende una velita en su asiento y queda una estrellita brillando. Aquí se cambian los textos. */
 var HOMENAJE = {
   nombre: 'Adan',
   dia: 17,                                   // día de diciembre en que "llega" su estrella
   placa: 'siempre con nosotros',             // segunda línea de su placa dorada
-  marquesina: 'EN MEMORIA DE ADAN ⭐',        // se alterna con POSADA NAVIDEÑA
+  marquesina: 'EN MEMORIA DE ADAN',        // se alterna con POSADA NAVIDEÑA
   aviso: '⭐ Hoy nos acompaña <b>Adan</b>',
   titulo: 'Para Adan',                       // al tocar la estrella grande del escenario
   mensaje: 'Esta posada también es tuya. Gracias por cada risa, cada abrazo y cada momento que compartimos. Te extrañamos y te llevamos con nosotros, hoy y siempre.'
@@ -1069,16 +1069,24 @@ function dibujarButacas(){
 }
 // placa dorada con borde de estrellas para la butaca de honor
 function placaHonor(x,y,bw,nm){
-  var pw=bw*1.02, ph=bw*0.42, px=x+(bw-pw)/2, py=y+bw*0.08, r=bw*0.06, f1=Math.max(8,Math.min(bw*0.19,18)), f2=Math.max(5.5,Math.min(bw*0.105,11));
-  var est=function(cx,cy,rr){ var p=''; for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, q=i%2?rr*0.45:rr; p+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1); } return '<path d="'+p+'Z" fill="#fffbe6" stroke="#b8862a" stroke-width=".6"/>'; };
-  var o='<g id="placaHonor" data-x="'+(x+bw/2)+'" data-y="'+y+'" data-bw="'+bw+'">'+
-    '<rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" rx="'+r+'" fill="url(#bhon)" stroke="#7a5a12" stroke-width="1.4"/>'+
-    '<rect x="'+(px+bw*0.035)+'" y="'+(py+bw*0.035)+'" width="'+(pw-bw*0.07)+'" height="'+(ph-bw*0.07)+'" rx="'+(r*0.6)+'" fill="none" stroke="#fffbe6" stroke-width="1" stroke-dasharray="2 2" opacity=".8"/>';
-  var n=5; for(var i=0;i<n;i++){ var sx=px+pw*(0.1+0.8*i/(n-1)); o+=est(sx,py,bw*0.035)+est(sx,py+ph,bw*0.035); }
-  o+=est(px,py+ph/2,bw*0.04)+est(px+pw,py+ph/2,bw*0.04);
-  o+='<text x="'+(x+bw/2)+'" y="'+(py+ph*0.47)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="'+f1.toFixed(1)+'" fill="#3a2410">'+nm+'</text>'+
-     '<text x="'+(x+bw/2)+'" y="'+(py+ph*0.8)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-style="italic" font-size="'+f2.toFixed(1)+'" fill="#5a3a12">'+HOMENAJE.placa+'</text></g>';
-  return o;
+  // placa dorada brillosa (mismo tamaño que las demás); abajo, sobre el respaldo, la leyenda en blanco
+  var pw=bw*0.86, ph=bw*0.24, px=x+(bw-pw)/2, py=y+bw*0.14, r=bw*0.05;
+  var f1=Math.min(ph*0.62, pw*0.82/(nm.length*0.62));
+  var o='<defs><linearGradient id="phOro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".35" stop-color="#f7d36a"/><stop offset=".6" stop-color="#d9a43a"/><stop offset="1" stop-color="#a8761f"/></linearGradient>'+
+    '<linearGradient id="phBrillo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+    '<clipPath id="phClip"><rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" rx="'+r+'"/></clipPath></defs>'+
+    '<g id="placaHonor" data-x="'+(x+bw/2)+'" data-y="'+y+'" data-bw="'+bw+'">'+
+    '<rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" rx="'+r+'" fill="url(#phOro)" stroke="#8a6416" stroke-width="1.2" style="filter:drop-shadow(0 0 '+(bw*0.06).toFixed(1)+'px rgba(255,214,110,.75))"/>'+
+    '<rect x="'+(px+bw*0.03)+'" y="'+(py+ph*0.1)+'" width="'+(pw-bw*0.06)+'" height="'+(ph*0.32)+'" rx="'+(r*0.7)+'" fill="#fff" opacity=".28"/>'+
+    '<g clip-path="url(#phClip)"><rect x="'+(px-pw*0.5)+'" y="'+(py-ph)+'" width="'+(pw*0.35)+'" height="'+(ph*3)+'" fill="url(#phBrillo)" transform="rotate(20 '+(x+bw/2)+' '+(py+ph/2)+')">'+
+    '<animate attributeName="x" values="'+(px-pw*0.6)+';'+(px+pw*1.3)+';'+(px+pw*1.3)+'" keyTimes="0;.45;1" dur="3.6s" repeatCount="indefinite"/></rect></g>'+
+    '<text x="'+(x+bw/2)+'" y="'+(py+ph*0.52+f1*0.36)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="'+f1.toFixed(1)+'" fill="#3a2410">'+nm+'</text>';
+  // leyenda en blanco, pequeña y con aire
+  var ley=String(HOMENAJE.placa||''), fz=Math.max(6.5,Math.min(bw*0.095,11)), lin=[ley];
+  if(ley.length*fz*0.52>bw*0.84){ var k=ley.lastIndexOf(' ',Math.ceil(ley.length/2)+2); if(k<1) k=ley.indexOf(' '); if(k>0) lin=[ley.slice(0,k),ley.slice(k+1)]; }
+  var y0=py+ph+bw*0.17;
+  lin.forEach(function(t,ii){ o+='<text x="'+(x+bw/2)+'" y="'+(y0+ii*fz*1.45)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-style="italic" font-size="'+fz.toFixed(1)+'" letter-spacing=".3" fill="#fffaf0" opacity=".95" style="filter:drop-shadow(0 0 2px rgba(255,214,120,.7))">'+t+'</text>'; });
+  return o+'</g>';
 }
 dibujarButacas(); addEventListener('resize',function(){ dibujarButacas(); try{ window.__homenaje && window.__homenaje(); }catch(e){} });
 /* ===== Llegada de invitados a sus butacas (12 al 18 de diciembre) ===== */
@@ -1157,10 +1165,17 @@ function personaSVG(nombre) { return FIGURAS[nombre] || FIGURAS['Edgar']; }
     '#fugazAdan svg{width:100%;height:100%;filter:drop-shadow(0 0 10px #fff3c4) drop-shadow(0 0 22px #f2c14e)}' +
     '.estela{position:absolute;z-index:30;pointer-events:none;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff6cf;box-shadow:0 0 8px #f2c14e;animation:vaEstela 1s ease-out forwards}' +
     '@keyframes vaEstela{to{opacity:0;transform:scale(.2)}}' +
-    '#estrellaAdan{position:absolute;z-index:29;left:72%;top:31%;width:clamp(44px,7vmin,78px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;animation:eaLatido 3s ease-in-out infinite;-webkit-tap-highlight-color:transparent}' +
-    '#estrellaAdan svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #ffe08a) drop-shadow(0 0 20px rgba(242,193,78,.75))}' +
-    '#estrellaAdan:focus-visible{outline:3px solid #fff3c4;outline-offset:6px;border-radius:50%}' +
-    '@keyframes eaLatido{0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0)}50%{transform:translate(-50%,-50%) scale(1.12) rotate(6deg)}}' +
+    '#estrellaAdan{position:absolute;z-index:29;left:66%;top:36%;width:clamp(110px,17vmin,170px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#estrellaAdan svg{width:100%;height:100%;overflow:visible}' +
+    '#estrellaAdan .ea-cuerpo{transform-origin:50px 52px;animation:eaFlota 4s ease-in-out infinite;filter:drop-shadow(0 0 4px #ffe9a6) drop-shadow(0 0 10px rgba(242,193,78,.8))}' +
+    '#estrellaAdan .ea-rayos{transform-origin:50px 50px;animation:eaGira 24s linear infinite;opacity:.85}' +
+    '#estrellaAdan .ea-halo{transform-origin:50px 52px;animation:eaHaloP 4s ease-in-out infinite}' +
+    '#estrellaAdan .ea-dest{transform-box:fill-box;transform-origin:50% 50%;animation:eaTit 2.4s ease-in-out infinite;opacity:0}' +
+    '#estrellaAdan:focus-visible{outline:3px solid #fff3c4;outline-offset:2px;border-radius:50%}' +
+    '@keyframes eaFlota{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.06)}}' +
+    '@keyframes eaGira{to{transform:rotate(360deg)}}' +
+    '@keyframes eaHaloP{0%,100%{opacity:.7;transform:scale(.92)}50%{opacity:1;transform:scale(1.05)}}' +
+    '@keyframes eaTit{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1)}70%{opacity:.2;transform:scale(.6)}}' +
     '#msgAdan{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(6,2,4,.78);backdrop-filter:blur(3px)}' +
     '#msgAdan.on{display:flex;animation:maEntra .6s ease both}' +
     '@keyframes maEntra{from{opacity:0}to{opacity:1}}' +
@@ -1175,14 +1190,35 @@ function personaSVG(nombre) { return FIGURAS[nombre] || FIGURAS['Edgar']; }
   document.head.appendChild(css);
 
   function estrellaPath(cx, cy, R, r) { var s = ''; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; s += (i ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(2) + ' ' + (cy + q * Math.sin(a)).toFixed(2); } return s + 'Z'; }
-  var ESTRELLA = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="eaG" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fffef2"/><stop offset=".55" stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a52a"/></radialGradient></defs>' +
+  function estrellaFacetas(cx, cy, R, r) {
+    var tips = [], ins = [], o = '';
+    for (var i = 0; i < 5; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5, b = a + Math.PI / 5;
+      tips.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); ins.push([cx + r * Math.cos(b), cy + r * Math.sin(b)]); }
+    var f = function (p) { return p[0].toFixed(2) + ' ' + p[1].toFixed(2); };
+    for (i = 0; i < 5; i++) { var izq = ins[(i + 4) % 5], der = ins[i];
+      o += '<path d="M' + cx + ' ' + cy + 'L' + f(izq) + 'L' + f(tips[i]) + 'Z" fill="url(#eaClaro)"/>' + '<path d="M' + cx + ' ' + cy + 'L' + f(tips[i]) + 'L' + f(der) + 'Z" fill="url(#eaOscuro)"/>'; }
+    var contorno = ''; for (i = 0; i < 5; i++) contorno += (i ? 'L' : 'M') + f(tips[i]) + 'L' + f(ins[i]); 
+    return o + '<path d="' + contorno + 'Z" fill="none" stroke="#fff6d6" stroke-width="1.6" stroke-linejoin="round" opacity=".9"/>';
+  }
+  var DEFS_E = '<defs><linearGradient id="eaClaro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf0"/><stop offset="1" stop-color="#ffd76a"/></linearGradient>' +
+    '<linearGradient id="eaOscuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5c04a"/><stop offset="1" stop-color="#c98a1c"/></linearGradient>' +
+    '<radialGradient id="eaHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d6" stop-opacity="1"/><stop offset=".3" stop-color="#ffe08a" stop-opacity=".6"/><stop offset=".6" stop-color="#ffcf5a" stop-opacity=".18"/><stop offset="1" stop-color="#ffd97a" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="eaRayo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6" stop-opacity="0"/><stop offset=".7" stop-color="#fff2c0" stop-opacity=".55"/><stop offset="1" stop-color="#fffbe6" stop-opacity=".95"/></linearGradient></defs>';
+  var ESTRELLA = '<svg viewBox="0 0 100 100" aria-hidden="true">' + DEFS_E + estrellaFacetas(50, 53, 46, 19) + '<circle cx="50" cy="51" r="4" fill="#fff" opacity=".9"/></svg>';
+  var RAYOS = ''; for (var ri = 0; ri < 12; ri++) RAYOS += '<path d="M46.5 50 L50 ' + (ri % 2 ? 6 : -22) + ' L53.5 50Z" fill="url(#eaRayo)" transform="rotate(' + (ri * 30) + ' 50 50)"/>';
+  var DESTELLO = function (x, y, s, d) { return '<path class="ea-dest" style="animation-delay:' + d + 's" d="M' + x + ' ' + (y - s) + ' Q' + x + ' ' + y + ' ' + (x + s) + ' ' + y + ' Q' + x + ' ' + y + ' ' + x + ' ' + (y + s) + ' Q' + x + ' ' + y + ' ' + (x - s) + ' ' + y + ' Q' + x + ' ' + y + ' ' + x + ' ' + (y - s) + 'Z" fill="#fffbe6"/>'; };
+  var ESTRELLA_ESCENARIO = '<svg viewBox="-30 -30 160 160" aria-hidden="true">' + DEFS_E +
+    '<circle cx="50" cy="52" r="62" fill="url(#eaHalo)" class="ea-halo"/>' +
+    '<g class="ea-rayos">' + RAYOS + '</g>' +
+    '<g class="ea-cuerpo">' + estrellaFacetas(50, 53, 40, 17) + '<circle cx="50" cy="51" r="3.5" fill="#fff" opacity=".95"/></g>' +
+    DESTELLO(98, 12, 7, 0) + DESTELLO(4, 22, 5, 1.1) + DESTELLO(92, 96, 5, .6) + DESTELLO(10, 90, 6, 1.7) + '</svg>';
     '<path d="' + estrellaPath(50, 52, 46, 19) + '" fill="url(#eaG)" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="50" r="8" fill="#fff" opacity=".85"/></svg>';
 
   // ---- placa de su butaca (coordenadas dentro del teatro) ----
   function asiento() {
     var g = document.getElementById('placaHonor'); if (!g) return null;
-    var r = g.getBoundingClientRect(), tr = teatro.getBoundingClientRect(), bw = +g.getAttribute('data-bw');
-    return { cx: r.left - tr.left + r.width / 2, top: r.top - tr.top - bw * 0.08, bw: bw };
+    var sv = document.getElementById('butacas').getBoundingClientRect(), tr = teatro.getBoundingClientRect(), bw = +g.getAttribute('data-bw');
+    return { cx: sv.left - tr.left + (+g.getAttribute('data-x')), top: sv.top - tr.top + (+g.getAttribute('data-y')), bw: bw };
   }
   // ---- velita con estrellita encima ----
   var vela = null;
@@ -1262,7 +1298,7 @@ function personaSVG(nombre) { return FIGURAS[nombre] || FIGURAS['Edgar']; }
   }
 
   // ---- estrella grande del escenario con mensaje ----
-  var bt = document.createElement('button'); bt.id = 'estrellaAdan'; bt.type = 'button'; bt.setAttribute('aria-label', 'Estrella de ' + H.nombre + ': toca para leer el mensaje'); bt.innerHTML = ESTRELLA;
+  var bt = document.createElement('button'); bt.id = 'estrellaAdan'; bt.type = 'button'; bt.setAttribute('aria-label', 'Estrella de ' + H.nombre + ': toca para leer el mensaje'); bt.innerHTML = ESTRELLA_ESCENARIO;
   teatro.appendChild(bt);
   var md = document.createElement('div'); md.id = 'msgAdan'; md.setAttribute('role', 'dialog'); md.setAttribute('aria-modal', 'true'); md.setAttribute('aria-label', H.titulo);
   md.innerHTML = '<div class="carta">' + ESTRELLA + '<h2></h2><p></p><div class="firma">⭐ ' + H.nombre + ' · ' + H.placa + '</div><button type="button">Cerrar</button></div>';
