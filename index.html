@@ -2245,7 +2245,7 @@ function dibujarResumen(D,termina){
             lista.forEach(function(p,i){
               var yy=y1+104+i*36, nom=(i===2&&pr.length>3)?p.producto+' (y '+(pr.length-3)+' más)':p.producto;
               texto(c,'•  '+nom,100,yy,'800 28px Nunito','#2a1d1f','left',700);
-              texto(c,'−'+fmt(p.puntos)+' pts',980,yy,'900 26px Nunito','#c8102e','right');
+              texto(c,p.regalo||!p.puntos?'🎁 Regalo':'−'+fmt(p.puntos)+' pts',980,yy,'900 26px Nunito',p.regalo||!p.puntos?'#1f7a4d':'#c8102e','right');
             });
           }
           entregar(cv,termina);
@@ -2332,7 +2332,7 @@ function miHistorial(){
         return '<li><i aria-hidden="true">'+(HIST_ICO[m.tipo]||'🎄')+'</i><div><b>'+esc(m.titulo)+'</b><small>'+esc(m.detalle||'')+(m.fecha?' · '+fechaCorta(m.fecha):'')+'</small></div>'+
           '<em class="'+(m.puntos<0?'neg':'pos')+'">'+(m.puntos<0?'−':'+')+fmt(Math.abs(m.puntos))+'</em></li>'; }).join('')+'</ul>':'<p class="ap-mini">Todavía no tienes movimientos.</p>')+'</section>';
     h+='<section class="tarjeta ap-hsec"><h3>🎁 Mis premios</h3>'+(o.premios.length?'<ul class="ap-hlista">'+o.premios.map(function(p){
-        return '<li><i aria-hidden="true">🎁</i><div><b>'+esc(p.producto)+'</b><small>'+esc(p.detalle||'')+(p.fecha?' · '+fechaCorta(p.fecha):'')+'</small></div><em class="neg">−'+fmt(p.puntos)+'</em></li>'; }).join('')+
+        return '<li><i aria-hidden="true">🎁</i><div><b>'+esc(p.producto)+'</b><small>'+esc(p.detalle||'')+(p.fecha?' · '+fechaCorta(p.fecha):'')+'</small></div>'+(p.regalo||!p.puntos?'<em>🎁 Regalo</em>':'<em class="neg">−'+fmt(p.puntos)+'</em>')+'</li>'; }).join('')+
         '</ul><p class="ap-htotal">Total gastado en premios: <b>'+fmt(o.gastados)+' pts</b></p>':'<p class="ap-mini">Aún no has canjeado premios. ¡Usa tus puntos en la subasta! 🎄</p>')+'</section>';
     h+='<button class="ap-resumenbtn" id="apResumenBtn2" type="button">📲 Mi resumen de la posada</button>';
     $('apHist').innerHTML=h; $('apResumenBtn2').onclick=miResumen;
