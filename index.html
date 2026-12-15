@@ -69,12 +69,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 #sonido.activo .txt{display:none}
 #sonido:focus-visible{outline:3px solid #fff3c4;outline-offset:3px}
 @keyframes llama{0%,100%{box-shadow:0 0 10px rgba(242,193,78,.25)}50%{box-shadow:0 0 26px rgba(242,193,78,.7)}}
-/* Caballete con la foto de Adan, a un lado del telón (sobre el escenario, frente a la cortina izquierda) */
-#caballete{position:absolute;z-index:11;pointer-events:none;--E:clamp(96px,calc((100vw - var(--w)) / 2 * .62),290px);width:var(--E);aspect-ratio:2/3;
-  left:calc(((100vw - var(--w)) / 2 - var(--E)) / 2);bottom:calc(var(--ph) * .5);filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
-#caballete svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#caballete .foto{position:absolute;left:20%;top:16%;width:60%;height:50.7%;background:#333 url(adan.jpg) 58% 26%/185% no-repeat}
-@media (max-width:700px){ #caballete{--E:24vw;left:1.5vw;bottom:calc(var(--ph) * .96)} }
 #butacas{position:absolute;left:0;top:0;width:100%;height:100%;z-index:12;pointer-events:none}
 #bambalina{position:absolute;left:0;top:0;width:100%;height:var(--bh);z-index:10}
 
@@ -752,15 +746,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 
 </svg></div>
   <div id="sombra"></div>
-  <div id="caballete" role="img" aria-label="Foto de Adan en un caballete">
-    <svg viewBox="0 0 200 300" aria-hidden="true"><defs><linearGradient id="cbM" x1="0" x2="1"><stop offset="0" stop-color="#6b3e1f"/><stop offset=".5" stop-color="#a86b3c"/><stop offset="1" stop-color="#6b3e1f"/></linearGradient>
-      <linearGradient id="cbO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#f2c14e"/><stop offset=".7" stop-color="#b8862a"/><stop offset="1" stop-color="#f7d36a"/></linearGradient></defs>
-      <path d="M100 300 L100 40" stroke="#4a2a14" stroke-width="7.2" stroke-linecap="round"/>
-      <path d="M100 14 L26 296 M100 14 L174 296" stroke="url(#cbM)" stroke-width="9" stroke-linecap="round"/>
-      <rect x="22" y="206" width="156" height="8.1" rx="2" fill="url(#cbM)"/><path d="M60 250 H140" stroke="url(#cbM)" stroke-width="5.4" stroke-linecap="round"/>
-      <rect x="30" y="38" width="140" height="172" rx="4" fill="url(#cbO)" stroke="#7a5a14" stroke-width="2"/><rect x="40" y="48" width="120" height="152" fill="#5e3a10"/>
-      <rect x="66" y="214" width="68" height="18" rx="3" fill="url(#cbO)" stroke="#7a5a14" stroke-width="1.5"/><text x="100" y="227.5" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#4a3208" letter-spacing="2">ADAN</text>
-    </svg><div class="foto"></div></div>
   <svg id="caravana" viewBox="-60 0 580 450" overflow="visible" aria-hidden="true">
   <defs>
     <linearGradient id="tablaC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07040"/><stop offset="1" stop-color="#7d4a25"/></linearGradient>
