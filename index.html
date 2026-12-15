@@ -2646,7 +2646,7 @@ addEventListener('resize',function(){ if(activa) esferas(); });
 </script>
 
 
-<!-- ====== Día de la posada (desde el 19 de diciembre): fondo de Posada Friends 2026 en lugar del telón ====== -->
+<!-- ====== Desde el 18 de diciembre (telón abierto): fondo de Posada Friends 2026 en lugar del telón ====== -->
 <style>
 #fondoPosada{
   --pino:#0c3b29; --pino2:#0f4d32; --hoja:#2f9e62; --hoja2:#1f7a4d;
@@ -2938,12 +2938,12 @@ addEventListener('resize',function(){ if(activa) esferas(); });
 </div>
 <script>
 (function(){
-  // Se muestra desde el sábado 19 de diciembre de 2026, solo mientras la app esté apagada (si la app se enciende, se ve la app).
-  var DIA_POSADA = new Date(2026, 11, 19);
+  // Se muestra desde el viernes 18 de diciembre de 2026 (telón abierto), solo mientras la app esté apagada (si la app se enciende, se ve la app).
+  var DIA_POSADA = new Date(2026, 11, 18), DIA_FIESTA = new Date(2026, 11, 19);
   var q = new URLSearchParams(location.search), sim = q.get('dia'), fondo = document.getElementById('fondoPosada');
   var hoy = new Date(); if (sim !== null && !isNaN(+sim)) hoy = new Date(2026, 11, +sim);
   var esDia = hoy >= DIA_POSADA;
-  var feliz = fondo.querySelector('.f-feliz'); if (feliz) feliz.textContent = '¡Hoy es la posada!';
+  var feliz = fondo.querySelector('.f-feliz'); if (feliz) feliz.textContent = hoy >= DIA_FIESTA ? '¡Hoy es la posada!' : '¡Mañana es la posada!';
   var hechas = false;
   function esferas(){
     var svg=document.getElementById('fEsferas'); if(!svg) return; var W=Math.max(600,innerWidth), n=Math.round(W/70), h='', col=['#c8102e','#f2c14e','#2f9e62','#ffffff','#d9dde3'], lg=[22,44,18,52,26,40,16,48,24,38];
