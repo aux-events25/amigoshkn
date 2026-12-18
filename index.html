@@ -20,7 +20,7 @@
 <meta property="og:title" content="¡Algo se está construyendo!">
 <meta property="og:description" content="Posada Navideña · 19 de diciembre">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&family=Saira+Condensed:wght@700&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Luckiest+Guy&family=Mountains+of+Christmas:wght@700&family=Saira+Condensed:wght@700&family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -2807,6 +2807,38 @@ addEventListener('resize',function(){ if(activa) esferas(); });
 #escenaPosada #fEscena{width:calc(var(--w) * .94);max-width:none;margin-top:calc(var(--h) * .05)}
 #escenaPosada .f-feliz{text-align:center;padding:0 4%;font-size:calc(var(--w) * .075);margin-top:calc(var(--h) * .01)}
 @media (max-aspect-ratio:3/4){ #escenaPosada #fEscena{width:calc(var(--w) * .66);margin-top:calc(var(--h) * .13)} #escenaPosada .f-feliz{font-size:calc(var(--w) * .08)} }
+
+/* ===== Telón del 18-19 de diciembre: "¡Hoy es la posada!" con gorrito + aviso de llegada con cronómetro (opción C) ===== */
+#fondoPosada .f-feliz{font-family:"Lobster","Mountains of Christmas",cursive;font-weight:400;letter-spacing:.01em;color:#fff;text-shadow:0 4px 0 #9a0b22,0 0 26px rgba(242,193,78,.45)}
+#fondoPosada .f-feliz .gA{position:relative;display:inline-block}
+#fondoPosada .f-feliz .hoyGorro{position:absolute;left:-.06em;top:.06em;width:.7em;transform:rotate(22deg);overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+#hoyInfo{display:none;position:relative;z-index:1;width:560px;margin:8px auto 0;align-items:center;gap:14px;justify-content:center;font-family:Nunito,system-ui,sans-serif}
+#fondoPosada.conHoy #hoyInfo{display:flex}
+#hoyInfo .sen{flex:none;width:120px;aspect-ratio:1;border-radius:50%;background:#fff;border:12px solid #d0182b;position:relative;display:flex;align-items:center;justify-content:center;font-size:58px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#hoyInfo .sen:after{content:"";position:absolute;left:-4%;right:-4%;top:50%;height:12px;background:#d0182b;transform:translateY(-50%) rotate(-45deg)}
+#hoyInfo .txt{text-align:left}
+#hoyInfo .t1{font:32px/1 "Luckiest Guy",sans-serif;color:#fff;text-shadow:0 3px 0 #8a0a1e}
+#hoyInfo .t2{font-weight:900;font-size:17px;color:#ffe08a;margin-top:5px}
+#hoyInfo .pill{margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:2px solid #f2c14e;border-radius:999px;padding:5px 12px;font-weight:900;font-size:15px;color:#fff}
+#hoyInfo .cds{display:flex;gap:6px;margin-top:8px}
+#hoyInfo .cd{background:#fff;color:#c8102e;border-radius:8px;padding:3px 8px;min-width:50px;text-align:center;box-shadow:0 3px 0 #b8b8b8}
+#hoyInfo .cd b{display:block;font:26px/1 "Luckiest Guy",sans-serif}
+#hoyInfo .cd i{font-style:normal;font-weight:700;font-size:10px;color:#555}
+#hoyInfo .ya{display:none;margin-top:8px;font:24px/1.1 "Luckiest Guy",sans-serif;color:#ffe08a;text-shadow:0 3px 0 #8a0a1e}
+#hoyInfo.empezo .cds{display:none} #hoyInfo.empezo .ya{display:block}
+#hoyInfo.mob{width:300px;flex-direction:column;gap:6px}
+#hoyInfo.mob .txt{text-align:center} #hoyInfo.mob .cds{justify-content:center}
+#hoyInfo.mob .sen{width:60px;border-width:6px;font-size:30px} #hoyInfo.mob .sen:after{height:6px}
+#hoyInfo.mob .t1{font-size:21px;white-space:nowrap} #hoyInfo.mob .t2{font-size:15px;margin-top:3px} #hoyInfo.mob .pill{font-size:13px;margin-top:6px} #hoyInfo.mob .cds{margin-top:6px}
+@media (max-aspect-ratio:3/4){ #escenaPosada #fondoPosada.conHoy #fEscena{margin-top:0;width:calc(var(--w) * .6)} #escenaPosada #fondoPosada.conHoy .f-feliz{font-size:calc(var(--w) * .075)} }
+/* el botón de sonido se va a la esquina para no tapar el aviso */
+body.conHoy #caravana{display:none!important}
+/* ⭐ la estrella de Adan va sobre el telón (cortina izquierda) para que no estorbe en la escena */
+body.conHoy #estrellaAdan{left:13%!important;top:46%!important}
+@media (max-aspect-ratio:3/4){ body.conHoy #estrellaAdan{left:9%!important;top:52%!important;width:clamp(62px,17vw,90px)!important} }
+#escenaPosada #fondoPosada.conHoy .f-feliz{margin-top:calc(var(--h) * .02);margin-bottom:0}
+#escenaPosada #fondoPosada.conHoy #fEscena{margin-top:calc(var(--h) * -.01)}   /* el cronómetro del aviso reemplaza al duende de "Falta 1 día" */
+body.conHoy #sonido:not(.activo){left:auto;right:calc(10px + env(safe-area-inset-right));top:calc(var(--bh, 0px) + 10px);transform:none;padding:8px 12px;font-size:13px}
 </style>
 <div id="fondoPosada" aria-label="Fondo de Posada Friends 2026">
   <!-- Letrero del Polo Norte (se reutiliza en todas las escenas) -->
@@ -2936,6 +2968,11 @@ addEventListener('resize',function(){ if(activa) esferas(); });
     </g></g>
   </svg>
   <p class="f-feliz" id="fFeliz">¡Feliz Navidad!</p>
+  <div id="hoyInfo" role="note" aria-label="Aviso de la posada"><div class="sen" aria-hidden="true">😴</div><div class="txt">
+    <div class="t1">PROHIBIDO DORMIRSE TEMPRANO</div><div class="t2" id="hoyT2">¡Hoy toca divertirse! 🎉</div>
+    <div class="pill">🕓 Llegada 4:30 pm · 📍 Rancho Cuates</div>
+    <div class="cds" id="hoyCds" aria-live="off"><span class="cd"><b id="hoyH">--</b><i>h</i></span><span class="cd"><b id="hoyM">--</b><i>min</i></span><span class="cd"><b id="hoyS">--</b><i>seg</i></span></div>
+    <div class="ya">🎉 ¡Ya empezó la posada!</div></div></div>
 </div>
 <script>
 (function(){
@@ -2944,7 +2981,21 @@ addEventListener('resize',function(){ if(activa) esferas(); });
   var q = new URLSearchParams(location.search), sim = q.get('dia'), fondo = document.getElementById('fondoPosada');
   var hoy = new Date(); if (sim !== null && !isNaN(+sim)) hoy = new Date(2026, 11, +sim);
   var esDia = hoy >= DIA_POSADA;
-  var feliz = fondo.querySelector('.f-feliz'); if (feliz) feliz.textContent = hoy >= DIA_FIESTA ? '¡Hoy es la posada!' : '¡Mañana es la posada!';
+  var feliz = fondo.querySelector('.f-feliz');
+  if (feliz) feliz.innerHTML = (hoy >= DIA_FIESTA ? '¡Hoy es la posad' : '¡Mañana es la posad') + '<span class="gA">a<svg class="hoyGorro" viewBox="-50 -80 125 100" aria-hidden="true"><path d="M-34,-2 C-30,-38 -8,-66 26,-70 C44,-72 58,-62 62,-44 C52,-50 40,-50 30,-42 L36,-2 Z" fill="#d62839"/><path d="M10,-2 C16,-24 24,-40 30,-42 C40,-50 52,-50 62,-44 C58,-58 48,-66 38,-68 C30,-50 24,-30 36,-2 Z" fill="#a81d2c" opacity=".55"/><rect x="-44" y="-10" width="90" height="22" rx="11" fill="#fff" stroke="#e3e3e3" stroke-width="2"/><circle cx="64" cy="-42" r="12" fill="#fff" stroke="#e3e3e3" stroke-width="2"/></svg></span>!';
+  var fe = document.getElementById('fEscena'); if (feliz && fe && esDia) fe.parentNode.insertBefore(feliz, fe);   // la frase va arriba de la escena
+  // ⏱ Aviso con cronómetro: llegada el sábado 19 de diciembre de 2026 a las 4:30 pm en Rancho Cuates
+  var LLEGADA = new Date(2026, 11, 19, 16, 30), hi = document.getElementById('hoyInfo');
+  if (hi && esDia) { fondo.classList.add('conHoy'); document.body.classList.add('conHoy');
+    document.getElementById('hoyT2').textContent = hoy >= DIA_FIESTA ? '¡Hoy toca divertirse! 🎉' : '¡Mañana toca divertirse! 🎉';
+    var dos = function(n){ return (n < 10 ? '0' : '') + n; };
+    var tic = function(){ var s = Math.floor((LLEGADA - new Date()) / 1000);
+      if (s <= 0) { hi.classList.add('empezo'); return; }
+      document.getElementById('hoyH').textContent = dos(Math.floor(s / 3600)); document.getElementById('hoyM').textContent = dos(Math.floor(s / 60) % 60); document.getElementById('hoyS').textContent = dos(s % 60); };
+    var ajustar = function(){ var e = document.getElementById('fEscena'); if (!e || !fondo.classList.contains('on')) return;
+      var port = innerWidth / innerHeight <= .75, ew = e.getBoundingClientRect().width, disp = port ? ew * 1.08 : Math.min(innerWidth * .9, ew * 1.25), mob = disp < 520;
+      hi.classList.toggle('mob', mob); hi.style.zoom = Math.min(1, disp / (mob ? 300 : 560)); };
+    tic(); setInterval(tic, 1000); setInterval(ajustar, 1500); addEventListener('resize', ajustar); }
   var hechas = false;
   function esferas(){
     var svg=document.getElementById('fEsferas'); if(!svg) return; var W=Math.max(600,innerWidth), n=Math.round(W/70), h='', col=['#c8102e','#f2c14e','#2f9e62','#ffffff','#d9dde3'], lg=[22,44,18,52,26,40,16,48,24,38];
