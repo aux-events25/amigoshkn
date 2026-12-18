@@ -2830,15 +2830,15 @@ addEventListener('resize',function(){ if(activa) esferas(); });
 #hoyInfo.mob .txt{text-align:center} #hoyInfo.mob .cds{justify-content:center}
 #hoyInfo.mob .sen{width:60px;border-width:6px;font-size:30px} #hoyInfo.mob .sen:after{height:6px}
 #hoyInfo.mob .t1{font-size:21px;white-space:nowrap} #hoyInfo.mob .t2{font-size:15px;margin-top:3px} #hoyInfo.mob .pill{font-size:13px;margin-top:6px} #hoyInfo.mob .cds{margin-top:6px}
-@media (max-aspect-ratio:3/4){ #escenaPosada #fondoPosada.conHoy #fEscena{margin-top:0;width:calc(var(--w) * .6)} #escenaPosada #fondoPosada.conHoy .f-feliz{font-size:calc(var(--w) * .075)} }
+@media (max-aspect-ratio:3/4){ #escenaPosada #fondoPosada.conHoy #fEscena{margin-top:0;width:calc(var(--w) * .6)} #escenaPosada #fondoPosada.on .f-feliz{font-size:calc(var(--w) * .068)} }
 /* el botón de sonido se va a la esquina para no tapar el aviso */
 body.conHoy #caravana{display:none!important}
 /* ⭐ la estrella de Adan va sobre el telón (cortina izquierda) para que no estorbe en la escena */
-body.conHoy #estrellaAdan{left:13%!important;top:46%!important}
-@media (max-aspect-ratio:3/4){ body.conHoy #estrellaAdan{left:9%!important;top:52%!important;width:clamp(62px,17vw,90px)!important} }
+#estrellaAdan{left:13%!important;top:46%!important}
+@media (max-aspect-ratio:3/4){ #estrellaAdan{left:9%!important;top:52%!important;width:clamp(62px,17vw,90px)!important} }
 #escenaPosada #fondoPosada.conHoy .f-feliz{margin-top:calc(var(--h) * .02);margin-bottom:0}
 #escenaPosada #fondoPosada.conHoy #fEscena{margin-top:calc(var(--h) * -.01)}   /* el cronómetro del aviso reemplaza al duende de "Falta 1 día" */
-body.conHoy #sonido:not(.activo){left:auto;right:calc(10px + env(safe-area-inset-right));top:calc(var(--bh, 0px) + 10px);transform:none;padding:8px 12px;font-size:13px}
+body:has(#escenaPosada) #sonido:not(.activo){left:auto;right:calc(10px + env(safe-area-inset-right));top:calc(var(--bh, 0px) + 10px);transform:none;padding:8px 12px;font-size:13px}
 </style>
 <div id="fondoPosada" aria-label="Fondo de Posada Friends 2026">
   <!-- Letrero del Polo Norte (se reutiliza en todas las escenas) -->
@@ -2981,21 +2981,25 @@ body.conHoy #sonido:not(.activo){left:auto;right:calc(10px + env(safe-area-inset
   var q = new URLSearchParams(location.search), sim = q.get('dia'), fondo = document.getElementById('fondoPosada');
   var hoy = new Date(); if (sim !== null && !isNaN(+sim)) hoy = new Date(2026, 11, +sim);
   var esDia = hoy >= DIA_POSADA;
-  var feliz = fondo.querySelector('.f-feliz');
-  if (feliz) feliz.innerHTML = (hoy >= DIA_FIESTA ? '¡Hoy es la posad' : '¡Mañana es la posad') + '<span class="gA">a<svg class="hoyGorro" viewBox="-50 -80 125 100" aria-hidden="true"><path d="M-34,-2 C-30,-38 -8,-66 26,-70 C44,-72 58,-62 62,-44 C52,-50 40,-50 30,-42 L36,-2 Z" fill="#d62839"/><path d="M10,-2 C16,-24 24,-40 30,-42 C40,-50 52,-50 62,-44 C58,-58 48,-66 38,-68 C30,-50 24,-30 36,-2 Z" fill="#a81d2c" opacity=".55"/><rect x="-44" y="-10" width="90" height="22" rx="11" fill="#fff" stroke="#e3e3e3" stroke-width="2"/><circle cx="64" cy="-42" r="12" fill="#fff" stroke="#e3e3e3" stroke-width="2"/></svg></span>!';
+  var feliz = fondo.querySelector('.f-feliz'), GORRO = '<span class="gA">a<svg class="hoyGorro" viewBox="-50 -80 125 100" aria-hidden="true"><path d="M-34,-2 C-30,-38 -8,-66 26,-70 C44,-72 58,-62 62,-44 C52,-50 40,-50 30,-42 L36,-2 Z" fill="#d62839"/><path d="M10,-2 C16,-24 24,-40 30,-42 C40,-50 52,-50 62,-44 C58,-58 48,-66 38,-68 C30,-50 24,-30 36,-2 Z" fill="#a81d2c" opacity=".55"/><rect x="-44" y="-10" width="90" height="22" rx="11" fill="#fff" stroke="#e3e3e3" stroke-width="2"/><circle cx="64" cy="-42" r="12" fill="#fff" stroke="#e3e3e3" stroke-width="2"/></svg></span>!';
   var fe = document.getElementById('fEscena'); if (feliz && fe && esDia) fe.parentNode.insertBefore(feliz, fe);   // la frase va arriba de la escena
-  // ⏱ Aviso con cronómetro: llegada el sábado 19 de diciembre de 2026 a las 4:30 pm en Rancho Cuates
-  var LLEGADA = new Date(2026, 11, 19, 16, 30), hi = document.getElementById('hoyInfo');
-  if (hi && esDia) { fondo.classList.add('conHoy'); document.body.classList.add('conHoy');
-    document.getElementById('hoyT2').textContent = hoy >= DIA_FIESTA ? '¡Hoy toca divertirse! 🎉' : '¡Mañana toca divertirse! 🎉';
-    var dos = function(n){ return (n < 10 ? '0' : '') + n; };
-    var tic = function(){ var s = Math.floor((LLEGADA - new Date()) / 1000);
-      if (s <= 0) { hi.classList.add('empezo'); return; }
-      document.getElementById('hoyH').textContent = dos(Math.floor(s / 3600)); document.getElementById('hoyM').textContent = dos(Math.floor(s / 60) % 60); document.getElementById('hoyS').textContent = dos(s % 60); };
-    var ajustar = function(){ var e = document.getElementById('fEscena'); if (!e || !fondo.classList.contains('on')) return;
-      var port = innerWidth / innerHeight <= .75, ew = e.getBoundingClientRect().width, disp = port ? ew * 1.08 : Math.min(innerWidth * .9, ew * 1.25), mob = disp < 520;
-      hi.classList.toggle('mob', mob); hi.style.zoom = Math.min(1, disp / (mob ? 300 : 560)); };
-    tic(); setInterval(tic, 1000); setInterval(ajustar, 1500); addEventListener('resize', ajustar); }
+  // ⏱ El aviso (prohibido dormirse, hora, lugar y cronómetro) aparece desde el primer segundo del sábado 19; el viernes solo "¡Mañana es la posada!"
+  var LLEGADA = new Date(2026, 11, 19, 16, 30), hi = document.getElementById('hoyInfo'), yaHoy = null;
+  var dos = function(n){ return (n < 10 ? '0' : '') + n; };
+  var tic = function(){ var s = Math.floor((LLEGADA - new Date()) / 1000);
+    if (s <= 0) { hi.classList.add('empezo'); return; }
+    document.getElementById('hoyH').textContent = dos(Math.floor(s / 3600)); document.getElementById('hoyM').textContent = dos(Math.floor(s / 60) % 60); document.getElementById('hoyS').textContent = dos(s % 60); };
+  var ajustar = function(){ var e = document.getElementById('fEscena'); if (!e || !fondo.classList.contains('on') || !fondo.classList.contains('conHoy')) return;
+    var port = innerWidth / innerHeight <= .75, ew = e.getBoundingClientRect().width, disp = port ? ew * 1.08 : Math.min(innerWidth * .9, ew * 1.25), mob = disp < 520;
+    hi.classList.toggle('mob', mob); hi.style.zoom = Math.min(1, disp / (mob ? 300 : 560)); };
+  var revisarDia = function(){   // se revisa cada segundo: a las 12:00 a.m. del sábado cambia solo, sin recargar
+    var esHoy = (sim !== null && !isNaN(+sim)) ? hoy >= DIA_FIESTA : new Date() >= DIA_FIESTA;
+    if (esHoy === yaHoy) { if (esHoy) tic(); return; }
+    yaHoy = esHoy;
+    if (feliz) feliz.innerHTML = (esHoy ? '¡Hoy es la posad' : '¡Mañana es la posad') + GORRO;
+    if (hi && esDia && esHoy) { fondo.classList.add('conHoy'); document.body.classList.add('conHoy'); document.getElementById('hoyT2').textContent = '¡Hoy toca divertirse! 🎉'; tic(); setTimeout(ajustar, 50); }
+    else { fondo.classList.remove('conHoy'); document.body.classList.remove('conHoy'); } };
+  revisarDia(); setInterval(revisarDia, 1000); setInterval(ajustar, 1500); addEventListener('resize', ajustar);
   var hechas = false;
   function esferas(){
     var svg=document.getElementById('fEsferas'); if(!svg) return; var W=Math.max(600,innerWidth), n=Math.round(W/70), h='', col=['#c8102e','#f2c14e','#2f9e62','#ffffff','#d9dde3'], lg=[22,44,18,52,26,40,16,48,24,38];
