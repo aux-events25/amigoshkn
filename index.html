@@ -2819,6 +2819,8 @@ addEventListener('resize',function(){ if(activa) esferas(); });
 #hoyInfo .txt{text-align:left}
 #hoyInfo .t1{font:32px/1 "Luckiest Guy",sans-serif;color:#fff;text-shadow:0 3px 0 #8a0a1e}
 #hoyInfo .t2{font-weight:900;font-size:17px;color:#ffe08a;margin-top:5px}
+#hoyInfo .t3{font-weight:800;font-size:15px;color:#fff;margin-top:4px}
+#hoyInfo.mob .t3{font-size:13px}
 #hoyInfo .pill{margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:2px solid #f2c14e;border-radius:999px;padding:5px 12px;font-weight:900;font-size:15px;color:#fff}
 #hoyInfo .cds{display:flex;gap:6px;margin-top:8px}
 #hoyInfo .cd{background:#fff;color:#c8102e;border-radius:8px;padding:3px 8px;min-width:50px;text-align:center;box-shadow:0 3px 0 #b8b8b8}
@@ -2970,6 +2972,7 @@ body:has(#escenaPosada) #sonido:not(.activo){left:auto;right:calc(10px + env(saf
   <p class="f-feliz" id="fFeliz">¡Feliz Navidad!</p>
   <div id="hoyInfo" role="note" aria-label="Aviso de la posada"><div class="sen" aria-hidden="true">😴</div><div class="txt">
     <div class="t1">PROHIBIDO DORMIRSE TEMPRANO</div><div class="t2" id="hoyT2">¡Hoy toca divertirse! 🎉</div>
+    <div class="t3">🎒 No olvides traer tu pijama y tus bebidas 🍹</div>
     <div class="pill">🕓 Llegada 4:30 pm · 📍 Rancho Cuates</div>
     <div class="cds" id="hoyCds" aria-live="off"><span class="cd"><b id="hoyH">--</b><i>h</i></span><span class="cd"><b id="hoyM">--</b><i>min</i></span><span class="cd"><b id="hoyS">--</b><i>seg</i></span></div>
     <div class="ya">🎉 ¡Ya empezó la posada!</div></div></div>
